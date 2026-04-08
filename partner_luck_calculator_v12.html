@@ -1,0 +1,309 @@
+
+<style>
+  :root {
+    --plc-bg: #0b1020;
+    --plc-surface: rgba(17, 24, 39, 0.88);
+    --plc-surface-2: rgba(30, 41, 59, 0.78);
+    --plc-border: rgba(148, 163, 184, 0.18);
+    --plc-border-strong: rgba(96, 165, 250, 0.28);
+    --plc-text: #f8fafc;
+    --plc-text-soft: #cbd5e1;
+    --plc-text-muted: #94a3b8;
+    --plc-accent: #60a5fa;
+    --plc-accent-2: #a78bfa;
+    --plc-accent-3: #22c55e;
+    --plc-shadow: 0 28px 90px rgba(2, 6, 23, 0.55);
+  }
+  .plc-wrap { max-width: 860px; margin: 24px auto; padding: 2.25rem 1.25rem; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--plc-text); min-height: 100vh; width: 100%; background: radial-gradient(circle at 20% 20%, rgba(96,165,250,0.34), transparent 22%), radial-gradient(circle at 80% 18%, rgba(167,139,250,0.28), transparent 20%), radial-gradient(circle at 50% 85%, rgba(34,197,94,0.16), transparent 24%), radial-gradient(circle at 70% 60%, rgba(14,165,233,0.14), transparent 18%), linear-gradient(180deg, #060816 0%, #0b1020 45%, #10172d 100%); background-attachment: fixed; border: 1px solid var(--plc-border); border-radius: 28px; box-shadow: var(--plc-shadow); backdrop-filter: blur(12px); }
+  .plc-title { font-size: 34px; line-height: 1.1; font-weight: 750; letter-spacing: -0.03em; color: var(--plc-text); margin: 0 0 0.35rem; text-align: center; }
+  .plc-sub { font-size: 17px; line-height: 1.45; color: var(--plc-text-soft); text-align: center; margin: 0 0 2rem; }
+  .plc-unit-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 1.6rem; flex-wrap: wrap; }
+  .plc-unit-btn { padding: 9px 22px; border-radius: 999px; border: 1px solid var(--plc-border); background: rgba(15, 23, 42, 0.82); color: var(--plc-text-soft); font-size: 13px; cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease; box-shadow: 0 4px 12px rgba(2, 6, 23, 0.18); }
+  .plc-unit-btn:hover { transform: translateY(-1px); border-color: var(--plc-border-strong); color: var(--plc-text); }
+  .plc-unit-btn.active { background: linear-gradient(135deg, rgba(96,165,250,0.22), rgba(167,139,250,0.22)); color: var(--plc-text); border-color: rgba(96,165,250,0.42); font-weight: 700; box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22); }
+  .plc-slider-section { margin-bottom: 1.6rem; }
+  .plc-slider-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 10px; }
+  .plc-slider-label span { font-size: 13px; color: var(--plc-text-muted); }
+  .plc-size-val { font-size: 38px; line-height: 1.05; font-weight: 800; letter-spacing: -0.04em; color: var(--plc-text) !important; }
+  input[type=range] { width: 100%; accent-color: #60a5fa; }
+  .plc-canvas-wrap { border: 1px solid var(--plc-border); border-radius: 24px; padding: 1rem; background: linear-gradient(180deg, rgba(15,23,42,0.92), rgba(30,41,59,0.72)); margin-bottom: 1.6rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
+  .plc-canvas-wrap canvas { display: block; width: 100%; height: auto; }
+  .plc-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-bottom: 1.6rem; }
+  .plc-stat { background: linear-gradient(180deg, rgba(30,41,59,0.92), rgba(15,23,42,0.88)); border-radius: 20px; padding: 16px 12px; text-align: center; border: 1px solid rgba(148,163,184,0.14); box-shadow: 0 8px 18px rgba(2, 6, 23, 0.18); }
+  .plc-stat:nth-child(1) { border-color: rgba(96,165,250,0.22); }
+  .plc-stat:nth-child(2) { border-color: rgba(167,139,250,0.22); }
+  .plc-stat:nth-child(3) { border-color: rgba(34,197,94,0.18); }
+  .plc-stat-label { font-size: 11px; color: var(--plc-text-muted); margin: 0 0 5px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .plc-stat-val { font-size: 24px; font-weight: 800; color: var(--plc-text); margin: 0; }
+  .plc-stat-unit { font-size: 12px; color: var(--plc-text-muted); }
+  .plc-odds { background: linear-gradient(135deg, rgba(96,165,250,0.10), rgba(167,139,250,0.10), rgba(34,197,94,0.08)); border: 1px solid var(--plc-border-strong); border-radius: 24px; padding: 1.15rem 1.25rem; margin-bottom: 1.35rem; }
+  .plc-odds-label { font-size: 11px; color: var(--plc-text-muted); margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .plc-odds-text { font-size: 17px; color: var(--plc-text-soft); margin: 0; line-height: 1.72; }
+  .plc-verdict { background: linear-gradient(135deg, #2563eb, #7c3aed 55%, #06b6d4); border-radius: 24px; padding: 1rem 1.25rem; text-align: center; font-size: 15px; font-weight: 800; color: white; margin-bottom: 1.35rem; box-shadow: 0 16px 30px rgba(37, 99, 235, 0.30); }
+  .plc-citation { font-size: 13px; color: var(--plc-text-muted); text-align: center; line-height: 1.6; border-top: 1px solid rgba(148,163,184,0.14); padding-top: 1rem; margin-top: 0.5rem; }
+  .plc-wrap::before { content: ""; position: absolute; inset: -20%; background: radial-gradient(circle at 50% 0%, rgba(96,165,250,0.18), transparent 28%), radial-gradient(circle at 100% 20%, rgba(167,139,250,0.12), transparent 26%); filter: blur(24px); pointer-events: none; }
+  .plc-wrap > * { position: relative; z-index: 1; }
+  .plc-canvas-wrap { box-shadow: 0 0 0 1px rgba(96,165,250,0.10), 0 18px 40px rgba(2,6,23,0.35), inset 0 1px 0 rgba(255,255,255,0.04); }
+  .plc-stat, .plc-odds { box-shadow: 0 0 0 1px rgba(96,165,250,0.08), 0 16px 30px rgba(2,6,23,0.28); }
+  .plc-verdict { box-shadow: 0 0 24px rgba(96,165,250,0.22), 0 18px 36px rgba(37,99,235,0.30); }
+  .plc-citation a { color: #93c5fd; }
+  @media (max-width: 720px) {
+    .plc-wrap { padding: 1.15rem 0.9rem; margin: 0 auto; }
+    .plc-title { font-size: 108px; line-height: 1.05; }
+    .plc-sub { font-size: 54px; }
+    .plc-size-val { font-size: 126px; }
+    .plc-stat-val { font-size: 84px; }
+    .plc-stat-label { font-size: 42px; }
+    .plc-odds-text { font-size: 54px; }
+    .plc-verdict { font-size: 60px; }
+    .plc-stats { grid-template-columns: 1fr; }
+  }
+  }
+  @media (orientation: landscape) and (max-height: 700px) {
+    .plc-wrap { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .plc-title { font-size: 28px; }
+    .plc-sub { margin-bottom: 1.2rem; }
+    .plc-canvas-wrap { padding: 0.85rem; }
+    .plc-stats, .plc-odds { margin-bottom: 1.1rem; }
+  }
+
+  html, body { width: 100%; height: 100%; margin: 0; background: #0b1020; overflow-x: hidden; }
+  body { min-height: 100vh; }
+  #app, .page, .container, main { background: transparent !important; }
+</style>
+
+<div class="plc-wrap">
+  <p class="plc-title">Partner Luck Calculator</p>
+  <p class="plc-sub">How statistically rare is your partner's situation?</p>
+
+  <div class="plc-unit-row">
+    <button class="plc-unit-btn active" id="btn-in" onclick="switchUnit('in')">inches</button>
+    <button class="plc-unit-btn" id="btn-cm" onclick="switchUnit('cm')">centimeters</button>
+  </div>
+
+  <div class="plc-slider-section">
+    <div class="plc-slider-label">
+      <span id="range-min">1.0 in</span>
+      <span class="plc-size-val" id="size-display">6.0 in</span>
+      <span id="range-max">12.0 in</span>
+    </div>
+    <input type="range" id="slider" min="1" max="12" step="0.1" value="5.16" oninput="update()">
+  </div>
+
+  <div class="plc-canvas-wrap">
+    <canvas id="bell" width="560" height="180"></canvas>
+  </div>
+
+  <div class="plc-stats">
+    <div class="plc-stat">
+      <p class="plc-stat-label">Percentile</p>
+      <p class="plc-stat-val"><span id="pct-val">-</span><span class="plc-stat-unit">th</span></p>
+    </div>
+    <div class="plc-stat">
+      <p class="plc-stat-label">Top</p>
+      <p class="plc-stat-val"><span id="top-val">-</span><span class="plc-stat-unit">%</span></p>
+    </div>
+    <div class="plc-stat">
+      <p class="plc-stat-label">1 in</p>
+      <p class="plc-stat-val"><span id="odds-val">-</span></p>
+    </div>
+  </div>
+
+  <div class="plc-odds">
+    <p class="plc-odds-label">What that means for your partner</p>
+    <p class="plc-odds-text" id="odds-text"></p>
+  </div>
+
+  <div class="plc-verdict" id="verdict"></div>
+
+  <div class="plc-citation">
+    ⚠️ Based on population-level statistical averages. Real-world compatibility, attraction, and satisfaction depend on far more than any single physical trait.<br><br>
+    Data source: Veale, D. et al. (2015). "Am I normal? A systematic review and construction of nomograms for flaccid and erect penis length and circumference in up to 15,521 men." <em>BJU International</em>, 115(6), 978–986. Mean: 5.16 in (13.12 cm), SD: 0.65 in (1.66 cm). Assumes normal distribution as per study methodology.
+  </div>
+</div>
+
+<script>
+const MEAN_IN = 5.16, STD_IN = 0.65;
+let unit = 'in';
+
+function erf(x) {
+  const s = x >= 0 ? 1 : -1;
+  x = Math.abs(x);
+  const t = 1/(1+0.3275911*x);
+  return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x));
+}
+
+function cdf(z) { return 0.5*(1+erf(z/Math.sqrt(2))); }
+function toInches(v) { return unit==='cm' ? v/2.54 : v; }
+function fromInches(v) { return unit==='cm' ? v*2.54 : v; }
+
+function switchUnit(u) {
+  const sl = document.getElementById('slider');
+  const curIn = toInches(parseFloat(sl.value));
+  unit = u;
+  document.getElementById('btn-in').className = 'plc-unit-btn'+(u==='in'?' active':'');
+  document.getElementById('btn-cm').className = 'plc-unit-btn'+(u==='cm'?' active':'');
+  if(u==='in'){
+    sl.min=1; sl.max=12; sl.step=0.1;
+    sl.value = Math.min(12, Math.max(1, curIn)).toFixed(1);
+    document.getElementById('range-min').textContent='1.0 in';
+    document.getElementById('range-max').textContent='12.0 in';
+  } else {
+    sl.min=2.5; sl.max=30.5; sl.step=0.1;
+    sl.value = Math.min(30.5, Math.max(2.5, fromInches(curIn))).toFixed(1);
+    document.getElementById('range-min').textContent='2.5 cm';
+    document.getElementById('range-max').textContent='30.5 cm';
+  }
+  update();
+}
+
+function getOddsText(odds, pct) {
+  if(pct >= 99.9) return `Your partner would have to meet roughly ${odds.toLocaleString()} people to have a realistic chance of encountering someone comparable. This is essentially uncharted statistical territory.`;
+  if(pct >= 99) return `To find someone at this level, your partner would statistically have to meet around ${odds.toLocaleString()} people - a genuinely extraordinary situation.`;
+  if(pct >= 95) return `Your partner would need to meet roughly ${odds.toLocaleString()} people to have a realistic shot at finding someone similar - firmly in rare territory.`;
+  if(pct >= 85) return `Statistically, your partner would have to meet around ${odds.toLocaleString()} different people before encountering someone comparable. That's not nothing.`;
+  if(pct >= 70) return `Out of every ${odds.toLocaleString()} people your partner might meet, only about one would measure up - a legitimately above-average situation.`;
+  if(pct >= 45) return `Your partner is in solid, common territory - roughly 1 in ${odds.toLocaleString()} people share this range.`;
+  if(pct >= 20) return `This falls below the average - your partner would find someone similar in roughly 1 out of every ${odds.toLocaleString()} people they meet.`;
+  return `This is on the rare lower end - your partner would encounter someone similar roughly once every ${odds.toLocaleString()} people.`;
+}
+
+function getVerdict(pct) {
+  if(pct >= 99.9) return "Statistically exceptional - fewer than 1 in 1,000 people are here";
+  if(pct >= 99)   return "Extraordinarily rare - your partner is in elite statistical territory";
+  if(pct >= 95)   return "Exceptionally rare - your partner definitely got lucky";
+  if(pct >= 90)   return "Well above average - your partner hit the jackpot";
+  if(pct >= 80)   return "Above average - a genuinely lucky find";
+  if(pct >= 65)   return "Solidly above average - a lucky catch";
+  if(pct >= 45)   return "Right around average - reliably typical";
+  if(pct >= 20)   return "Below average - but average is relative";
+  if(pct >= 5)    return "Well below average - on the lower end of the range";
+  return "Exceptionally rare on the lower end - statistically uncommon in either direction";
+}
+
+function drawBell(sizeIn) {
+  const canvas = document.getElementById('bell');
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.offsetWidth || 560;
+  canvas.width = w * dpr;
+  canvas.height = 180 * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const cw = w, ch = 180;
+  ctx.clearRect(0,0,cw,ch);
+
+  const RANGE_MIN = 1, RANGE_MAX = 12;
+  const pad = { l: 20, r: 20, t: 30, b: 14 };
+  const pw = cw - pad.l - pad.r;
+  const ph = ch - pad.t - pad.b;
+
+  function xPos(v) { return pad.l + (v - RANGE_MIN)/(RANGE_MAX - RANGE_MIN) * pw; }
+
+  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const curveColor = isDark ? '#5a9fd4' : '#378ADD';
+  const fillColor  = isDark ? 'rgba(90,159,212,0.12)' : 'rgba(55,138,221,0.10)';
+  const shadeColor = isDark ? 'rgba(90,159,212,0.28)' : 'rgba(55,138,221,0.22)';
+  const markerColor = isDark ? '#e06b6b' : '#c0392b';
+  const textColor   = isDark ? '#b0aea8' : '#888780';
+
+  const N = 400;
+  const xs = [], ys = [];
+  const maxD = 1/(STD_IN*Math.sqrt(2*Math.PI));
+  for(let i=0;i<=N;i++){
+    const v = RANGE_MIN + i/N*(RANGE_MAX-RANGE_MIN);
+    const d = (1/(STD_IN*Math.sqrt(2*Math.PI)))*Math.exp(-0.5*((v-MEAN_IN)/STD_IN)**2);
+    xs.push(xPos(v));
+    ys.push(pad.t + ph - (d/maxD)*ph*0.88);
+  }
+
+  ctx.beginPath();
+  ctx.moveTo(xs[0], ph+pad.t);
+  xs.forEach((x,i) => ctx.lineTo(x, ys[i]));
+  ctx.lineTo(xs[xs.length-1], ph+pad.t);
+  ctx.closePath();
+  ctx.fillStyle = fillColor;
+  ctx.fill();
+
+  const ux = xPos(sizeIn);
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(xs[0], ph+pad.t);
+  xs.forEach((x,i) => { if(x<=ux) ctx.lineTo(x, ys[i]); });
+  ctx.lineTo(ux, ph+pad.t);
+  ctx.closePath();
+  ctx.fillStyle = shadeColor;
+  ctx.fill();
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.moveTo(xs[0], ys[0]);
+  xs.forEach((x,i) => ctx.lineTo(x, ys[i]));
+  ctx.strokeStyle = curveColor;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(ux, pad.t);
+  ctx.lineTo(ux, ph+pad.t);
+  ctx.strokeStyle = markerColor;
+  ctx.lineWidth = 2;
+  ctx.setLineDash([4,3]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const label = unit==='in' ? sizeIn.toFixed(1)+'"' : (sizeIn*2.54).toFixed(1)+'cm';
+  ctx.font = '500 12px var(--font-sans, sans-serif)';
+  ctx.fillStyle = markerColor;
+  ctx.textAlign = ux > cw*0.78 ? 'right' : 'left';
+  ctx.fillText(label, ux > cw*0.78 ? ux-8 : ux+8, pad.t-6);
+
+  ctx.font = '11px var(--font-sans, sans-serif)';
+  ctx.fillStyle = textColor;
+  ctx.textAlign = 'center';
+  [2, 3, 4, MEAN_IN, 6, 7, 8, 9, 10].forEach(v => {
+    const x = xPos(v);
+    if(x >= pad.l+10 && x <= cw-pad.r-10) {
+      const lbl = unit==='in' ? v+'"' : Math.round(v*2.54)+'cm';
+      ctx.fillText(lbl, x, ch-2);
+    }
+  });
+}
+
+function update() {
+  const sl = document.getElementById('slider');
+  const raw = parseFloat(sl.value);
+  const sizeIn = toInches(raw);
+  const z = (sizeIn - MEAN_IN)/STD_IN;
+  const perc = cdf(z);
+  const pct = perc * 100;
+  const top = 100 - pct;
+
+  let oddsNum, oddsDisplay;
+  if(perc >= 1 - 1e-9) {
+    oddsDisplay = '100,000+';
+    oddsNum = 100000;
+  } else if(perc <= 1e-9) {
+    oddsDisplay = '100,000+';
+    oddsNum = 100000;
+  } else {
+    const rawOdds = pct < 50
+      ? 1/(perc)
+      : 1/(1-perc);
+    oddsNum = Math.round(rawOdds);
+    oddsDisplay = oddsNum >= 10000 ? oddsNum.toLocaleString() : oddsNum.toLocaleString();
+  }
+
+  const unitLabel = unit==='in' ? ' in' : ' cm';
+  document.getElementById('size-display').textContent = raw.toFixed(1)+unitLabel;
+  document.getElementById('pct-val').textContent = pct < 0.01 ? '<0.01' : pct > 99.99 ? '>99.99' : pct.toFixed(2);
+  document.getElementById('top-val').textContent = top < 0.01 ? '<0.01' : top > 99.99 ? '>99.99' : top.toFixed(2);
+  document.getElementById('odds-val').textContent = oddsDisplay;
+  document.getElementById('odds-text').textContent = getOddsText(oddsNum, pct);
+  document.getElementById('verdict').textContent = getVerdict(pct);
+
+  drawBell(sizeIn);
+}
+
+window.addEventListener('resize', () => update());
+update();
+</script>
